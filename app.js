@@ -6,25 +6,41 @@ const surpriseButtons = [
   document.querySelector('#surprise-main'),
 ].filter(Boolean);
 
+const clock = document.querySelector('#local-time');
+const clockHours = document.querySelector('#clock-hours');
+const clockMinutes = document.querySelector('#clock-minutes');
+const istanbulTime = new Intl.DateTimeFormat('tr-TR', {
+  timeZone: 'Europe/Istanbul',
+  hour: '2-digit',
+  minute: '2-digit',
+  hour12: false,
+});
+
 const updateClock = () => {
-  const clock = document.querySelector('#local-time');
-  if (!clock) return;
-  const time = new Intl.DateTimeFormat('tr-TR', {
-    timeZone: 'Europe/Istanbul',
-    hour: '2-digit',
-    minute: '2-digit',
-    hour12: false,
-  }).format(new Date());
-  clock.textContent = `İST — ${time}`;
+  const time = istanbulTime.format(new Date());
+  if (clock.dateTime === time) return;
+
+  const [hours, minutes] = time.split(':');
+  clock.dateTime = time;
+  clockHours.textContent = hours;
+  clockMinutes.textContent = minutes;
 };
 
-updateClock();
-setInterval(updateClock, 30_000);
+if (clock && clockHours && clockMinutes) {
+  updateClock();
+  setInterval(updateClock, 1_000);
+}
+
+const matchesFilter = (project, filter) => (
+  filter === 'all' || project.dataset.category.split(' ').includes(filter)
+);
 
 filterButtons.forEach((button) => {
-  button.addEventListener('click', () => {
-    const filter = button.dataset.filter;
+  const filter = button.dataset.filter;
+  const matchingProjects = new Set(projects.filter((project) => matchesFilter(project, filter)));
+  button.querySelector('span').textContent = String(matchingProjects.size).padStart(2, '0');
 
+  button.addEventListener('click', () => {
     filterButtons.forEach((item) => {
       const active = item === button;
       item.classList.toggle('is-active', active);
@@ -32,8 +48,7 @@ filterButtons.forEach((button) => {
     });
 
     projects.forEach((project) => {
-      const categories = project.dataset.category.split(' ');
-      project.classList.toggle('is-hidden', filter !== 'all' && !categories.includes(filter));
+      project.classList.toggle('is-hidden', !matchingProjects.has(project));
     });
   });
 });
