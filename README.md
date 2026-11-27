@@ -10,6 +10,7 @@ Can sıkıntısına karşı beş dakikalık bağımsız dijital deneyler koleksi
 - [Darkweb Game](https://berkantkull.github.io/darkweb-game/)
 - [Sonsuz Orman](https://berkantkull.github.io/sonsuz-orman/)
 - [Systemconf Superlight](https://berkantkull.github.io/systemconf-superlight/)
+- [Living Clock](https://berkantkull.github.io/living-clock/)
 - [Kharin Oteli](https://berkantkull.github.io/kharin-oteli/)
 - [Sebzeci MCT](https://berkantkull.github.io/sebzeci-mct/)
 - [Foto Bounce](https://berkantkull.github.io/foto-bounce/)

@@ -1,4 +1,10 @@
 const projects = [...document.querySelectorAll('.project')];
+const collectionCount = String(projects.length).padStart(2, '0');
+document.querySelectorAll('[data-collection-count]').forEach((counter) => {
+  counter.textContent = collectionCount;
+});
+document.querySelector('.progress-track')?.style.setProperty('--collection-progress', `${Math.min(projects.length, 100)}%`);
+
 const filterButtons = [...document.querySelectorAll('.filter')];
 const result = document.querySelector('#dispatch-result');
 const surpriseButtons = [
