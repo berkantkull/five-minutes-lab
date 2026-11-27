@@ -66,22 +66,31 @@ const pickProject = () => {
 
   const title = chosen.dataset.title;
   if (result) {
+    const label = document.createElement('span');
+    label.textContent = 'SEÇİLDİ';
+    const heading = document.createElement('strong');
+    const link = document.createElement('a');
+    link.href = chosen.dataset.url;
+    link.target = '_blank';
+    link.rel = 'noopener noreferrer';
+    link.textContent = title;
+    heading.append(link);
     result.classList.add('is-picked');
-    result.innerHTML = `<span>SEÇİLDİ</span><strong>${title}</strong>`;
+    result.replaceChildren(label, heading);
   }
 
-  chosen.animate(
-    [
-      { transform: 'translateY(0)', boxShadow: '0 0 0 #0d0d0d' },
-      { transform: 'translateY(-10px)', boxShadow: '10px 10px 0 #0d0d0d' },
-      { transform: 'translateY(0)', boxShadow: '0 0 0 #0d0d0d' },
-    ],
-    { duration: 700, easing: 'ease-out' },
-  );
-
-  window.setTimeout(() => {
-    window.open(chosen.dataset.url, '_blank', 'noopener,noreferrer');
-  }, 650);
+  // Open while the tap is still an active browser gesture.
+  window.open(chosen.dataset.url, '_blank', 'noopener,noreferrer');
+  if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    chosen.animate(
+      [
+        { transform: 'translateY(0)', boxShadow: '0 0 0 #0d0d0d' },
+        { transform: 'translateY(-10px)', boxShadow: '10px 10px 0 #0d0d0d' },
+        { transform: 'translateY(0)', boxShadow: '0 0 0 #0d0d0d' },
+      ],
+      { duration: 700, easing: 'ease-out' },
+    );
+  }
 };
 
 surpriseButtons.forEach((button) => button.addEventListener('click', pickProject));
