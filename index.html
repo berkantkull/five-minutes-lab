@@ -1,0 +1,302 @@
+<!doctype html>
+<html lang="tr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Canın sıkıldığında aç, beş dakikalığına başka bir yere git. Oyunlar, deneyler ve küçük dijital kaçamaklar."
+    />
+    <meta name="theme-color" content="#0d0d0d" />
+    <title>FIVE MINUTES LAB — Beş dakikalık dijital kaçamaklar</title>
+    <link rel="stylesheet" href="styles.css" />
+    <script src="app.js" defer></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#collection">Koleksiyona geç</a>
+
+    <header class="site-header">
+      <a class="brand" href="#top" aria-label="Five Minutes Lab ana sayfa">
+        <span class="brand-mark">5′</span>
+        <span>FIVE MINUTES<br />LAB</span>
+      </a>
+      <nav class="main-nav" aria-label="Ana menü">
+        <a href="#collection">Koleksiyon</a>
+        <a href="#manifesto">Manifesto</a>
+        <a href="https://github.com/berkantkull" target="_blank" rel="noreferrer">GitHub</a>
+      </nav>
+      <div class="header-meta">
+        <span aria-hidden="true" class="live-dot"></span>
+        <span id="local-time">İST — 00:00</span>
+      </div>
+    </header>
+
+    <main id="top">
+      <section class="hero" aria-labelledby="hero-title">
+        <div class="hero-index" aria-hidden="true">
+          <span>LAB / 001</span>
+          <span>EST. 2026</span>
+        </div>
+
+        <div class="hero-copy">
+          <p class="eyebrow">CAN SIKINTISINA KARŞI BAĞIMSIZ DİJİTAL LABORATUVAR</p>
+          <h1 id="hero-title">
+            <span>FIVE</span>
+            <span>MINUTES</span>
+            <span class="outline">LAB.</span>
+          </h1>
+        </div>
+
+        <aside class="hero-note">
+          <span class="note-number">08 / 100</span>
+          <p>
+            Beş dakika yeter. Bir ormanda kaybol, eski bir telefonda yılan oyna,
+            resepsiyonda vardiyaya kal ya da hayatını sayılara çevir.
+          </p>
+          <button class="text-button" id="surprise-top" type="button">
+            Beni bir yere gönder
+          </button>
+        </aside>
+
+        <div class="hero-object" aria-hidden="true">
+          <div class="timer-face">
+            <span class="timer-five">5</span>
+            <span class="timer-min">MIN</span>
+            <span class="timer-hand"></span>
+          </div>
+          <span class="object-caption">Kısa sürer. Aklında kalabilir.</span>
+        </div>
+
+        <div class="scroll-cue" aria-hidden="true">AŞAĞI KAYDIR <span></span></div>
+      </section>
+
+      <section class="dispatch" aria-labelledby="dispatch-title">
+        <div class="dispatch-label">
+          <span>HIZLI SEÇİM</span>
+          <span>5 DAKİKA / 1 DENEY</span>
+        </div>
+        <div class="dispatch-copy">
+          <h2 id="dispatch-title">ŞİMDİ NEREYE<br /><em>KAÇMAK İSTERSİN?</em></h2>
+          <p>
+            Karar vermek de vakit almasın. Laboratuvar arşivden senin için bir deney seçsin.
+          </p>
+        </div>
+        <button class="dispatch-button" id="surprise-main" type="button">
+          <span>RASTGELE DENEY</span>
+          <span class="dice" aria-hidden="true">✦</span>
+        </button>
+        <div class="dispatch-result" id="dispatch-result" aria-live="polite">
+          <span>SEÇİM BEKLİYOR</span>
+          <strong>?</strong>
+        </div>
+      </section>
+
+      <section class="collection" id="collection" aria-labelledby="collection-title">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">AÇIK ARŞİV / HER GÜN BİRAZ DAHA BÜYÜR</p>
+            <h2 id="collection-title">KOLEKSİYON</h2>
+          </div>
+          <p class="section-intro">
+            Büyük vaatleri olmayan küçük dünyalar. Kurulum yok, üyelik yok; tarayıcıyı aç ve gir.
+          </p>
+        </div>
+
+        <div class="filter-bar" role="group" aria-label="Koleksiyon filtresi">
+          <button class="filter is-active" data-filter="all" type="button">TÜMÜ <span>08</span></button>
+          <button class="filter" data-filter="oyun" type="button">OYUN <span>06</span></button>
+          <button class="filter" data-filter="deney" type="button">DENEY <span>02</span></button>
+          <button class="filter" data-filter="retro" type="button">RETRO <span>06</span></button>
+        </div>
+
+        <div class="project-grid" id="project-grid">
+          <article class="project project-life feature" data-category="deney" data-title="Life in Numbers" data-url="https://berkantkull.github.io/lifeinnumbers/">
+            <a class="project-link" href="https://berkantkull.github.io/lifeinnumbers/" target="_blank" rel="noreferrer" aria-label="Life in Numbers deneyimini aç">
+              <div class="project-art life-art" aria-hidden="true">
+                <span class="orbit orbit-one"></span>
+                <span class="orbit orbit-two"></span>
+                <span class="orbit orbit-three"></span>
+                <strong>28,914</strong>
+                <small>GÜN / ŞİMDİYE KADAR</small>
+              </div>
+              <div class="project-info">
+                <div class="project-meta"><span>DENEY / ZAMAN</span><span>05 DK</span></div>
+                <h3>LIFE IN<br />NUMBERS</h3>
+                <p>Doğum tarihini günlere, haftalara ve paylaşılabilir bir hikâyeye dönüştür.</p>
+              </div>
+            </a>
+            <a class="source-link" href="https://github.com/berkantkull/lifeinnumbers" target="_blank" rel="noreferrer">KAYNAK</a>
+          </article>
+
+          <article class="project project-dark" data-category="oyun retro" data-title="Darkweb Game" data-url="https://berkantkull.github.io/darkweb-game/">
+            <a class="project-link" href="https://berkantkull.github.io/darkweb-game/" target="_blank" rel="noreferrer" aria-label="Darkweb Game oyununu aç">
+              <div class="project-art dark-art" aria-hidden="true">
+                <span>&gt; CONNECTING_TO_NODE...</span>
+                <span>&gt; IDENTITY: UNKNOWN</span>
+                <span>&gt; MISSION_01 READY</span>
+                <strong>ACCESS<br />GRANTED</strong>
+              </div>
+              <div class="project-info">
+                <div class="project-meta"><span>RPG / HİKÂYE</span><span>05+ DK</span></div>
+                <h3>DARKWEB<br />GAME</h3>
+                <p>Görevler, yetenekler ve farklı sonlarla karanlık bir tarayıcı macerası.</p>
+              </div>
+            </a>
+            <a class="source-link" href="https://github.com/berkantkull/darkweb-game" target="_blank" rel="noreferrer">KAYNAK</a>
+          </article>
+
+          <article class="project project-forest tall" data-category="oyun retro" data-title="Sonsuz Orman" data-url="https://berkantkull.github.io/sonsuz-orman/">
+            <a class="project-link" href="https://berkantkull.github.io/sonsuz-orman/" target="_blank" rel="noreferrer" aria-label="Sonsuz Orman oyununu aç">
+              <div class="project-art forest-art" aria-hidden="true">
+                <pre>     /\
+   //\\//\
+  ///\\\\/\\
+ ////\\\\\\/\
+    ||  ||
+  .  @  .  .
+ .  /|\   .</pre>
+                <span>WORLD SEED: ∞</span>
+              </div>
+              <div class="project-info">
+                <div class="project-meta"><span>ASCII / RPG</span><span>05+ DK</span></div>
+                <h3>SONSUZ<br />ORMAN</h3>
+                <p>Prosedürel bir dünyada her adımda yeniden kurulan bir yolculuk.</p>
+              </div>
+            </a>
+            <a class="source-link" href="https://github.com/berkantkull/sonsuz-orman" target="_blank" rel="noreferrer">KAYNAK</a>
+          </article>
+
+          <article class="project project-system" data-category="oyun retro" data-title="Systemconf Superlight" data-url="https://berkantkull.github.io/systemconf-superlight/">
+            <a class="project-link" href="https://berkantkull.github.io/systemconf-superlight/" target="_blank" rel="noreferrer" aria-label="Systemconf Superlight oyununu aç">
+              <div class="project-art system-art" aria-hidden="true">
+                <div class="code-lines"><span></span><span></span><span></span><span></span><span></span></div>
+                <strong>CODE.<br />COFFEE.<br />RIDE.</strong>
+                <div class="wheel wheel-a"></div><div class="wheel wheel-b"></div>
+              </div>
+              <div class="project-info">
+                <div class="project-meta"><span>SİMÜLASYON / 8-BIT</span><span>05 DK</span></div>
+                <h3>SYSTEMCONF<br />SUPERLIGHT</h3>
+                <p>Kod yaz, kahve sat, bir yazılımcının motosiklet hayaline yaklaş.</p>
+              </div>
+            </a>
+            <a class="source-link" href="https://github.com/berkantkull/systemconf-superlight" target="_blank" rel="noreferrer">KAYNAK</a>
+          </article>
+
+          <article class="project project-hotel wide" data-category="oyun retro" data-title="Kharin Oteli" data-url="https://berkantkull.github.io/kharin-oteli/">
+            <a class="project-link" href="https://berkantkull.github.io/kharin-oteli/" target="_blank" rel="noreferrer" aria-label="Kharin Oteli oyununu aç">
+              <div class="project-art hotel-art" aria-hidden="true">
+                <div class="hotel-sign">KHARIN<br /><span>OTELİ</span></div>
+                <div class="room-grid"><span></span><span></span><span></span><span></span><span></span><span></span></div>
+                <small>NO VACANCY / NIGHT SHIFT</small>
+              </div>
+              <div class="project-info">
+                <div class="project-meta"><span>REFLEKS / 8-BIT</span><span>05 DK</span></div>
+                <h3>KHARIN<br />OTELİ</h3>
+                <p>Metalci bir resepsiyonist, sabırsız misafirler ve bitmek bilmeyen gece vardiyası.</p>
+              </div>
+            </a>
+            <a class="source-link" href="https://github.com/berkantkull/kharin-oteli" target="_blank" rel="noreferrer">KAYNAK</a>
+          </article>
+
+          <article class="project project-grocer" data-category="oyun retro" data-title="Sebzeci MCT" data-url="https://berkantkull.github.io/sebzeci-mct/">
+            <a class="project-link" href="https://berkantkull.github.io/sebzeci-mct/" target="_blank" rel="noreferrer" aria-label="Sebzeci MCT oyununu aç">
+              <div class="project-art grocer-art" aria-hidden="true">
+                <div class="produce p1"></div><div class="produce p2"></div><div class="produce p3"></div><div class="produce p4"></div><div class="produce p5"></div>
+                <strong>SİPARİŞ<br />#042</strong>
+                <small>03 DOMATES / 02 BİBER / 01 PATLICAN</small>
+              </div>
+              <div class="project-info">
+                <div class="project-meta"><span>HIZ / 8-BIT</span><span>05 DK</span></div>
+                <h3>SEBZECİ<br />MCT</h3>
+                <p>Siparişleri doğru hazırla; tezgâhın ritmini ve müşterilerin sabrını kaçırma.</p>
+              </div>
+            </a>
+            <a class="source-link" href="https://github.com/berkantkull/sebzeci-mct" target="_blank" rel="noreferrer">KAYNAK</a>
+          </article>
+
+          <article class="project project-photo" data-category="oyun deney" data-title="Foto Bounce" data-url="https://berkantkull.github.io/foto-bounce/">
+            <a class="project-link" href="https://berkantkull.github.io/foto-bounce/" target="_blank" rel="noreferrer" aria-label="Foto Bounce oyununu aç">
+              <div class="project-art photo-art" aria-hidden="true">
+                <div class="polaroid"><span>YOU?</span></div>
+                <div class="bounce-ball">+</div>
+                <div class="bounce-path"></div>
+                <strong>BOUNCE!</strong>
+              </div>
+              <div class="project-info">
+                <div class="project-meta"><span>PLATFORM / FOTO</span><span>05 DK</span></div>
+                <h3>FOTO<br />BOUNCE</h3>
+                <p>Fotoğrafını yükle, topa dönüş ve üç nostaljik bölüm boyunca zıpla.</p>
+              </div>
+            </a>
+            <a class="source-link" href="https://github.com/berkantkull/foto-bounce" target="_blank" rel="noreferrer">KAYNAK</a>
+          </article>
+
+          <article class="project project-snake feature" data-category="oyun retro" data-title="Cep Yılanı" data-url="https://berkantkull.github.io/cep-yilani/">
+            <a class="project-link" href="https://berkantkull.github.io/cep-yilani/" target="_blank" rel="noreferrer" aria-label="Cep Yılanı oyununu aç">
+              <div class="project-art snake-art" aria-hidden="true">
+                <div class="phone-speaker"></div>
+                <div class="lcd">
+                  <span class="score">SCORE 0042</span>
+                  <div class="snake-pixels"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><b></b></div>
+                </div>
+                <div class="phone-keys"><span></span><span></span><span></span><span></span><span></span></div>
+              </div>
+              <div class="project-info">
+                <div class="project-meta"><span>ARCADE / KLASİK</span><span>05 DK</span></div>
+                <h3>CEP<br />YILANI</h3>
+                <p>3310 ruhu, çıtır tuş hissi ve tek hedef: biraz daha uzamak.</p>
+              </div>
+            </a>
+            <a class="source-link" href="https://github.com/berkantkull/cep-yilani" target="_blank" rel="noreferrer">KAYNAK</a>
+          </article>
+        </div>
+      </section>
+
+      <section class="manifesto" id="manifesto" aria-labelledby="manifesto-title">
+        <div class="manifesto-side">
+          <span>MANİFESTO / 01</span>
+          <span>OKUMA SÜRESİ: 45 SN</span>
+        </div>
+        <div class="manifesto-main">
+          <p class="eyebrow">NEDEN BEŞ DAKİKA?</p>
+          <h2 id="manifesto-title">İNTERNET YİNE<br /><em>GARİP BİR YER</em><br />OLABİLİR.</h2>
+          <div class="manifesto-columns">
+            <p>
+              Her şeyin sonsuz kaydırma, bildirim ve üyelik istediği bir yerde kısa şeylere inanıyoruz.
+              Girilen, hissedilen ve çıkılan küçük dünyalara.
+            </p>
+            <p>
+              Five Minutes Lab her gün yeni bir mikro uygulama ekleme niyetiyle başladı. Hedef bir ürün
+              kataloğu değil; 50–100 deneylik yaşayan bir dijital koleksiyon.
+            </p>
+          </div>
+        </div>
+        <div class="manifesto-stamp" aria-hidden="true">
+          <span>NO LOGIN</span><span>NO FEED</span><span>JUST PLAY</span>
+        </div>
+      </section>
+
+      <section class="progress-section" aria-label="Koleksiyon ilerlemesi">
+        <div class="progress-copy">
+          <span>ŞU AN</span>
+          <strong>08</strong>
+        </div>
+        <div class="progress-track" aria-hidden="true"><span></span></div>
+        <div class="progress-copy align-right">
+          <span>HEDEF</span>
+          <strong>100</strong>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="footer-title">FIVE MINUTES<br />LAB<span>®</span></div>
+      <p>Canın sıkıldığında tekrar gel.<br />Burada başka bir şey olabilir.</p>
+      <div class="footer-links">
+        <a href="https://github.com/berkantkull" target="_blank" rel="noreferrer">GITHUB</a>
+        <a href="#top">YUKARI</a>
+      </div>
+      <small>BAĞIMSIZ DİJİTAL DENEYLER / İSTANBUL / 2026</small>
+    </footer>
+  </body>
+</html>
