@@ -10,7 +10,7 @@ const rounds = [
    '<circle cx="32" cy="32" r="23"/><circle cx="32" cy="32" r="9" fill="black"/><path d="M32 0v19m0 26v19M0 32h19m26 0h19"/>'],
   ['Görsel algı','#73caff','Farklı renkteki kareyi bul. Yanlış seçim 3 puan götürür.',
    '<path d="M3 32Q32-9 61 32 32 73 3 32Z"/><circle cx="32" cy="32" r="13" fill="black"/><circle cx="36" cy="27" r="4" stroke="none" fill="white"/>'],
-  ['Zamanlama','#ff9dcc','Sayacı başlat. Rakamlar kaybolunca içinden say ve hedef sürede durdur.',
+  ['Zamanlama','#ff9dcc','5 saniyede durdur. Yeşil aralık 20 puan, 2 saniyeye kadar fark da puan kazandırır.',
    '<circle cx="32" cy="32" r="26"/><path d="M32 12v20l14 8M10 32h4m36 0h4M32 50v4"/>']
 ];
 $('cards').innerHTML = rounds.map(([title,color,,icon],i)=>`<article style="--color:${color}"><div class="meta">0${i+1}<span>60 SN</span></div><svg viewBox="0 0 64 64" fill="none" stroke="black" stroke-width="4" aria-hidden="true">${icon}</svg><h3>${title}</h3></article>`).join('');
@@ -152,19 +152,41 @@ function vision(){
     b.style.background='hsl('+hue+' 72% '+(44+(i===odd?Math.max(7,27-attempt):0))+'%)';
   }
 }
+function timingPoints(ms){
+  const error=Math.abs(5000-ms);
+  return error<=300?20:error<=600?16:error<=1000?12:error<=1500?8:error<=2000?4:0;
+}
 function timing(){
-  const goal=3+Math.floor(rand()*4);
-  $('hint').textContent='Hedef '+goal+' saniye. Sayaç gizlenince içinden say ve durdur.';
-  pad('Başlat · '+goal+' sn',()=>{
+  const pink=rounds[4][1];
+  pad('Başlat · 5 sn',()=>{
     const start=elapsed();
-    const b=pad('0.00',()=>{
-      const t=elapsed()-start;
+    const b=pad('',()=>{
+      const ms=Math.round(elapsed()-start);
       update=null;
-      award(Math.max(0,Math.round(22-Math.abs(goal*1000-t)/32)),(t/1000).toFixed(2)+' sn / '+goal+' sn');
+      const diff=Math.abs(ms-5000);
+      const result=diff<5?'Tam isabet!':format(diff)+' sn '+(ms<5000?'erken':'geç');
+      award(timingPoints(ms),format(ms)+' sn · '+result);
       timing();
-    },rounds[4][1]);
-    update=()=>{const t=(elapsed()-start)/1000;b.textContent=t<1?t.toFixed(2):'Durdur'};
-  },rounds[4][1]);
+    },pink);
+    const format=ms=>(ms/1000).toFixed(2).replace('.',',');
+    b.innerHTML='<span></span><br><small>DURDUR</small>';
+    b.style.fontVariantNumeric='tabular-nums';
+    const value=b.firstElementChild, action=b.lastElementChild;
+    update=()=>{
+      const ms=Math.round(elapsed()-start);
+      if(ms>7000){
+        update=null;
+        award(0,'7 saniye geçti · Tekrar dene');
+        timing();
+        return;
+      }
+      const perfect=timingPoints(ms)===20;
+      value.textContent=format(ms)+' sn';
+      b.style.background=perfect?'#c7ff2e':pink;
+      action.textContent=perfect?'ŞİMDİ DURDUR!':'DURDUR';
+    };
+    update();
+  },pink);
 }
 function next(){
   stage++;
@@ -186,8 +208,8 @@ function tick(){
   if(task&&elapsed()>=due){const fn=task;task=null;fn()}
   update?.();
   const left=Math.ceil((60000-elapsed())/1000);
-  $('timer').textContent=stage===4&&update?'--:--':left===60?'01:00':'00:'+String(left).padStart(2,'0');
-  $('progress').style.width=(stage===4&&update?0:100-elapsed()/600)+'%';
+  $('timer').textContent=left===60?'01:00':'00:'+String(left).padStart(2,'0');
+  $('progress').style.width=(100-elapsed()/600)+'%';
   frame=requestAnimationFrame(tick);
 }
 function begin(){
