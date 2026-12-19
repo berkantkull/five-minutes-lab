@@ -6,7 +6,7 @@ Can sıkıntısına karşı beş dakikalık bağımsız dijital deneyler koleksi
 
 ## Koleksiyon
 
-- [The 5 Minute Challenge](challenge/index.html) — İstanbul saatine göre günlük beş tur. Rekor ve seri tarayıcıda saklanır.
+- [The 5 Minute Challenge](https://berkantkull.github.io/the-5-minute-challenge/) — İstanbul saatine göre günlük beş tur. Rekor ve seri tarayıcıda saklanır.
 
 - [Life in Numbers](https://berkantkull.github.io/lifeinnumbers/)
 - [Darkweb Game](https://berkantkull.github.io/darkweb-game/)
