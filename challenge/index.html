@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The 5 Minute Challenge · Five Minutes Lab</title>
+<link rel="stylesheet" href="game.css">
+<script src="game.js" defer></script>
+</head>
+<body>
+<header><a href="../index.html#collection"><b>5′</b> FIVE MINUTES<br>LAB</a><div id="stats"></div><button id="sound" aria-label="Sesi kapat"></button></header>
+<main id="home">
+<section class="hero">
+<div><label><i></i> GÜNLÜK OYUN &nbsp; / &nbsp; <time></time></label>
+<h1>THE 5 MINUTE<br>CHALLENGE<span>.</span></h1>
+<p>Beş oyun, her biri bir dakika. 1000 puana ne kadar yaklaşabilirsin?</p>
+<button class="go" id="start">Başla <small>05:00</small> <strong>→</strong></button></div>
+<img src="sprint.svg" alt="">
+</section>
+<div class="line">BUGÜNÜN TURLARI <span>5 × 60 SN</span></div>
+<section id="cards"></section>
+</main>
+<main id="play" hidden>
+<div id="hud"><span id="round"></span><span id="points"></span><b id="timer"></b><button id="pause" aria-label="Duraklat">Ⅱ</button></div>
+<div class="track"><div id="progress"></div></div>
+<h2 id="name"></h2><p id="hint"></p>
+<div id="arena"></div>
+<div id="feedback" role="status"></div>
+</main>
+<main id="end" hidden>
+<canvas width="1000" height="1020" id="card"></canvas>
+<p id="summary"></p>
+<div class="actions"><button id="share" class="go">Paylaş ↗</button><button id="save">Kartı indir ↓</button><button id="retry">Tekrar oyna</button><button id="back">Ana ekran</button></div>
+<p id="notice" role="status"></p>
+</main>
+<dialog><h2>Mola</h2><p id="help"></p><button id="resume" class="go">Devam et →</button> <button id="quit">Turu bırak</button></dialog>
+</body></html>

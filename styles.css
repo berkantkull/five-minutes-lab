@@ -502,3 +502,12 @@ button, a { -webkit-tap-highlight-color: transparent; }
   .clock-colon { animation: none; }
   *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
 }
+
+.project.daily { grid-column: 1 / -1; background: var(--ink); color: var(--paper); }
+.daily .project-link { display: grid; grid-template-columns: 42% 1fr; align-items: stretch; }
+.daily-art { display: grid; place-items: center; background: var(--violet); }
+.daily-art img { position: absolute; width: 90%; height: 90%; object-fit: contain; }
+.daily .project-info { padding: clamp(1.4rem, 3vw, 3rem); }
+.daily .project-meta { margin-bottom: 1.6rem; }
+.daily strong { display: inline-block; margin-top: 1.4rem; padding: .65rem 1.4rem; border-radius: 2rem; background: var(--acid); color: var(--ink); }
+@media (max-width: 680px) { .daily .project-link { display: block; } }
